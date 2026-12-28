@@ -351,7 +351,7 @@ section h2::after {
   background-color: rgba(147, 51, 234, 0.08);
 }
 
-/* 7. PROJECTS SECTION (SERAGAM SEMUA KARTU) */
+/* 7. PROJECTS SECTION  */
 #projects {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
