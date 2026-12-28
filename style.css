@@ -601,6 +601,40 @@ section h2::after {
   max-width: 500px;
   margin: 0 auto 2.5rem auto;
 }
+/* <form class="contact-form">: form nama, email, pesan */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 500px;
+  margin: 0 auto 2.5rem auto;
+  text-align: left;
+}
+/* Kotak isian dan area pesan */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.6rem;
+  font: inherit;
+  color: var(--text-main);
+  background: var(--bg-dark);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+/* <textarea>: tinggi bisa ditarik, lebar tetap */
+.contact-form textarea {
+  resize: vertical;
+}
+/* Kotak isian saat dipilih */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--rgb-violet);
+}
+/* Tombol Kirim Pesan */
+.contact-form .btn {
+  cursor: pointer;
+}
 /* <ul class="contact-links">: wadah tombol kontak */
 .contact-links {
   display: flex;
