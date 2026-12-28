@@ -1,6 +1,9 @@
+/* Mengambil font Orbitron (judul) dan Plus Jakarta Sans (teks) */
 @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap");
 
-/* 1. VARIABEL WARNA*/
+/* ==================================================
+   1. VARIABEL WARNA -> dipakai di seluruh halaman
+   ================================================== */
 :root {
   --bg-dark: #090b12;
   --bg-card: #111420;
@@ -21,6 +24,10 @@
   );
 }
 
+/* ==================================================
+   PENGATURAN DASAR -> semua elemen HTML
+   ================================================== */
+/* Semua elemen: reset jarak bawaan browser */
 *,
 *::before,
 *::after {
@@ -28,10 +35,12 @@
   margin: 0;
   padding: 0;
 }
+/* <html>: scroll halus saat link menu diklik */
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
+/* <body>: latar, warna teks, dan font halaman */
 body {
   min-height: 100vh;
   font-family: "Plus Jakarta Sans", Arial, sans-serif;
@@ -41,24 +50,28 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
+/* <img>: semua gambar tidak melebihi wadahnya */
 img {
   display: block;
   max-width: 100%;
 }
+/* <ul>: menghilangkan titik pada daftar */
 ul {
   list-style: none;
 }
+/* <a>: semua link tanpa garis bawah */
 a {
   color: inherit;
   text-decoration: none;
 }
+/* <h1>, <h2>, <h3>: font semua judul */
 h1,
 h2,
 h3 {
   font-family: "Orbitron", sans-serif;
   letter-spacing: 1px;
 }
-
+/* Animasi gradasi (saat ini belum dipakai elemen mana pun) */
 @keyframes rgbFlow {
   0% {
     background-position: 0% 50%;
@@ -71,7 +84,10 @@ h3 {
   }
 }
 
-/* 2. NAVBAR */
+/* ==================================================
+   2. NAVBAR -> <header> dan <nav>
+   ================================================== */
+/* <header>: menempel di atas saat di-scroll */
 header {
   position: sticky;
   top: 0;
@@ -80,6 +96,7 @@ header {
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
 }
+/* Garis ungu tipis di bawah header */
 header::after {
   content: "";
   display: block;
@@ -87,26 +104,30 @@ header::after {
   width: 100%;
   background: var(--rgb-purple);
 }
+/* <nav>: posisi logo dan menu */
 nav {
+  position: relative;
   max-width: 1050px;
   margin: 0 auto;
   padding: 1rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: 1rem;
 }
+/* <a class="logo">: tulisan "Reyja" */
 nav .logo {
   font-family: "Orbitron", sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
   color: var(--rgb-purple);
 }
+/* <ul class="menu">: daftar menu berjajar */
 nav ul {
   display: flex;
   gap: 1.5rem;
 }
+/* Link menu: Home, About, Skills, Projects, Contact */
 nav ul a {
   font-size: 0.95rem;
   font-weight: 500;
@@ -115,6 +136,7 @@ nav ul a {
   padding-bottom: 4px;
   transition: color 0.3s ease;
 }
+/* Garis bawah link menu (awalnya tersembunyi) */
 nav ul a::after {
   content: "";
   position: absolute;
@@ -125,6 +147,7 @@ nav ul a::after {
   background: var(--rgb-purple);
   transition: width 0.3s ease;
 }
+/* Link menu saat disorot kursor */
 nav ul a:hover {
   color: var(--rgb-violet);
 }
@@ -132,19 +155,48 @@ nav ul a:hover::after {
   width: 100%;
 }
 
-/* 3. LAYOUT UMUM SECTION */
+/* <input id="menu-toggle">: checkbox disembunyikan */
+#menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+/* <label class="burger">: tombol, disembunyikan di desktop */
+.burger {
+  display: none;
+  cursor: pointer;
+  padding: 4px;
+}
+/* <span> di dalam burger: tiga garis */
+.burger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px 0;
+  border-radius: 2px;
+  background: var(--text-main);
+}
+
+/* ==================================================
+   3. LAYOUT UMUM -> <main> dan semua <section>
+   ================================================== */
+/* <main>: lebar isi halaman */
 main {
   max-width: 1050px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
+/* <section>: jarak dan garis pemisah antarbagian */
 section {
   padding: 5rem 0;
   border-bottom: 1px solid var(--border-subtle);
+  scroll-margin-top: 5rem;
 }
+/* Section terakhir (Contact) */
 section:last-of-type {
   border-bottom: none;
 }
+/* <h2>: judul About Me, Skills, Projects, Contact */
 section h2 {
   font-size: 1.8rem;
   margin-bottom: 2rem;
@@ -152,6 +204,7 @@ section h2 {
   display: inline-block;
   position: relative;
 }
+/* Garis ungu di bawah judul <h2> */
 section h2::after {
   content: "";
   display: block;
@@ -162,7 +215,10 @@ section h2::after {
   background: var(--rgb-purple);
 }
 
-/* 4. HERO SECTION */
+/* ==================================================
+   4. HERO -> <section id="hero">
+   ================================================== */
+/* Seluruh bagian pembuka */
 #hero {
   min-height: 82vh;
   display: flex;
@@ -170,6 +226,7 @@ section h2::after {
   justify-content: center;
   align-items: flex-start;
 }
+/* <h1>: nama besar */
 #hero h1 {
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 800;
@@ -180,18 +237,21 @@ section h2::after {
     0 0 25px rgba(147, 51, 234, 0.25),
     0 0 40px rgba(147, 51, 234, 0.18);
 }
+/* <p>: keterangan di bawah nama */
 #hero p {
   font-size: 1.1rem;
   color: var(--text-muted);
   max-width: 600px;
   margin-bottom: 2rem;
 }
+/* <div class="hero-buttons">: wadah dua tombol */
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 2rem;
 }
+/* <a class="btn">: tombol Lihat Proyek dan Hubungi Saya */
 .btn {
   position: relative;
   display: inline-block;
@@ -211,6 +271,7 @@ section h2::after {
     box-shadow 0.25s ease,
     border-color 0.25s ease;
 }
+/* Efek warna yang bergeser di dalam tombol */
 .btn::before {
   content: "";
   position: absolute;
@@ -222,6 +283,7 @@ section h2::after {
   transition: left 0.35s ease;
   z-index: -1;
 }
+/* Tombol saat disorot dan ditekan */
 .btn:hover {
   transform: translateY(-3px);
   border-color: var(--rgb-violet);
@@ -235,11 +297,13 @@ section h2::after {
 .btn:active {
   transform: translateY(0) scale(0.97);
 }
+/* <div class="social-links">: wadah GitHub, LinkedIn, Email */
 .social-links {
   display: flex;
   flex-wrap: wrap;
   gap: 1.2rem;
 }
+/* Link sosial di bagian hero */
 .social-links a {
   font-size: 0.9rem;
   color: var(--text-muted);
@@ -257,17 +321,22 @@ section h2::after {
   transform: translateY(-2px);
 }
 
-/* 5. ABOUT SECTION */
+/* ==================================================
+   5. ABOUT -> <section id="about">
+   ================================================== */
+/* Susunan foto di kiri, teks di kanan */
 #about {
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 2.2rem;
   align-items: center;
 }
+/* Judul "About Me" */
 #about h2 {
   grid-column: 1 / -1;
   margin-bottom: 0.5rem;
 }
+/* <img>: foto profil bulat */
 #about img {
   width: 200px;
   height: 200px;
@@ -283,6 +352,7 @@ section h2::after {
     border-color 0.3s ease,
     box-shadow 0.3s ease;
 }
+/* Foto profil saat disorot */
 #about img:hover {
   transform: scale(1.03);
   border-color: rgba(192, 132, 252, 0.9);
@@ -290,22 +360,28 @@ section h2::after {
     0 0 26px rgba(147, 51, 234, 0.24),
     0 0 32px rgba(147, 51, 234, 0.3);
 }
+/* <p>: paragraf tentang saya */
 #about p {
   grid-column: 2;
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
 
-/* 6. SKILLS SECTION */
+/* ==================================================
+   6. SKILLS -> <section id="skills">
+   ================================================== */
+/* Susunan kotak skill */
 #skills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
 }
+/* Judul "Skills" */
 #skills h2 {
   grid-column: 1 / -1;
   margin-bottom: 0.5rem;
 }
+/* <div class="skill-group">: tiap kotak skill */
 .skill-group {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -323,16 +399,19 @@ section h2::after {
     0 8px 24px rgba(147, 51, 234, 0.16),
     0 0 16px rgba(147, 51, 234, 0.12);
 }
+/* <h3>: judul kotak (Web, Data Analytics, Soft Skills) */
 .skill-group h3 {
   font-size: 1.05rem;
   color: var(--rgb-violet);
   margin-bottom: 1rem;
 }
+/* <ul>: daftar skill berjajar */
 .skill-group ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
 }
+/* <li>: label tiap skill (HTML, CSS, Excel, dll.) */
 .skill-group li {
   font-size: 0.88rem;
   padding: 0.35rem 0.85rem;
@@ -351,17 +430,22 @@ section h2::after {
   background-color: rgba(147, 51, 234, 0.08);
 }
 
-/* 7. PROJECTS SECTION  */
+/* ==================================================
+   7. PROJECTS -> <section id="projects">
+   ================================================== */
+/* Susunan kartu project */
 #projects {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 1.8rem;
   align-items: stretch;
 }
+/* Judul "Projects" */
 #projects h2 {
   grid-column: 1 / -1;
   margin-bottom: 0.5rem;
 }
+/* <article class="project-card">: tiap kartu */
 .project-card {
   background-color: var(--bg-surface);
   border: 1px solid rgba(192, 132, 252, 0.18);
@@ -386,6 +470,7 @@ section h2::after {
     0 18px 36px rgba(0, 0, 0, 0.55),
     0 0 24px rgba(147, 51, 234, 0.25);
 }
+/* <img>: gambar project */
 .project-card img {
   width: 100%;
   max-width: 240px;
@@ -414,17 +499,20 @@ section h2::after {
   transform: scale(1.03);
   border-color: rgba(192, 132, 252, 0.45);
 }
+/* <h3>: judul project */
 .project-card h3 {
   font-size: 1.2rem;
   line-height: 1.35;
   color: #ffffff;
   margin-bottom: 0.85rem;
 }
+/* <p>: deskripsi project */
 .project-card p {
   font-size: 0.9rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
+/* <p class="tech-stack">: teknologi yang dipakai */
 .project-card .tech-stack {
   font-size: 0.88rem;
   font-weight: 600;
@@ -432,6 +520,7 @@ section h2::after {
   margin-top: auto;
   margin-bottom: 1.4rem;
 }
+/* <a>: tombol GitHub dan Kunjungi Channel */
 .project-card a {
   display: inline-flex;
   align-items: center;
@@ -470,7 +559,10 @@ section h2::after {
   transform: scale(0.97);
 }
 
-/* 8. CONTACT SECTION */
+/* ==================================================
+   8. CONTACT -> <section id="contact">
+   ================================================== */
+/* Kotak besar bagian kontak */
 #contact {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -484,6 +576,7 @@ section h2::after {
     0 20px 40px rgba(0, 0, 0, 0.45),
     0 0 28px rgba(91, 33, 182, 0.14);
 }
+/* Garis ungu di atas kotak kontak */
 #contact::before {
   content: "";
   position: absolute;
@@ -493,6 +586,7 @@ section h2::after {
   height: 3px;
   background: var(--rgb-purple);
 }
+/* Judul "Contact" tanpa garis bawah */
 #contact h2 {
   display: block;
   font-size: 2rem;
@@ -501,11 +595,13 @@ section h2::after {
 #contact h2::after {
   display: none;
 }
+/* <p>: ajakan menghubungi */
 #contact p {
   color: var(--text-muted);
   max-width: 500px;
   margin: 0 auto 2.5rem auto;
 }
+/* <ul class="contact-links">: wadah tombol kontak */
 .contact-links {
   display: flex;
   justify-content: center;
@@ -513,6 +609,7 @@ section h2::after {
   flex-wrap: wrap;
   gap: 1.1rem;
 }
+/* Tombol Email, GitHub, LinkedIn, Instagram, TikTok */
 .contact-links a {
   display: inline-flex;
   align-items: center;
@@ -533,34 +630,10 @@ section h2::after {
     box-shadow 0.25s ease,
     color 0.25s ease;
 }
-.link-email a:hover {
-  background-color: rgba(147, 51, 234, 0.18);
-  border-color: var(--rgb-purple);
-  color: var(--rgb-violet);
-  box-shadow: 0 0 18px rgba(147, 51, 234, 0.38);
-  transform: translateY(-3px);
-}
-.link-github a:hover {
-  background-color: rgba(168, 85, 247, 0.16);
-  border-color: var(--rgb-violet);
-  color: #ffffff;
-  box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
-  transform: translateY(-3px);
-}
-.link-linkedin a:hover {
-  background-color: rgba(147, 51, 234, 0.18);
-  border-color: var(--rgb-purple);
-  color: var(--rgb-violet);
-  box-shadow: 0 0 18px rgba(147, 51, 234, 0.38);
-  transform: translateY(-3px);
-}
-.link-instagram a:hover {
-  background-color: rgba(147, 51, 234, 0.18);
-  border-color: var(--rgb-purple);
-  color: var(--rgb-violet);
-  box-shadow: 0 0 18px rgba(147, 51, 234, 0.38);
-  transform: translateY(-3px);
-}
+/* Efek sorot tombol Email, LinkedIn, Instagram, TikTok */
+.link-email a:hover,
+.link-linkedin a:hover,
+.link-instagram a:hover,
 .link-tiktok a:hover {
   background-color: rgba(147, 51, 234, 0.18);
   border-color: var(--rgb-purple);
@@ -568,11 +641,23 @@ section h2::after {
   box-shadow: 0 0 18px rgba(147, 51, 234, 0.38);
   transform: translateY(-3px);
 }
+/* Efek sorot tombol GitHub */
+.link-github a:hover {
+  background-color: rgba(168, 85, 247, 0.16);
+  border-color: var(--rgb-violet);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+  transform: translateY(-3px);
+}
+/* Semua tombol kontak saat ditekan */
 .contact-links a:active {
   transform: scale(0.96);
 }
 
-/* 9. FOOTER */
+/* ==================================================
+   9. FOOTER -> <footer>
+   ================================================== */
+/* Bagian paling bawah halaman */
 footer {
   width: 100%;
   background-color: var(--bg-surface);
@@ -582,15 +667,39 @@ footer {
   font-size: 0.9rem;
   color: var(--text-muted);
 }
+/* <p>: tulisan hak cipta */
 footer p {
   margin: 0.3rem 0;
 }
 
-@media (max-width: 700px) {
-  nav {
-    flex-direction: column;
+/* ==================================================
+   10. TAMPILAN HP -> layar 768px ke bawah
+   ================================================== */
+@media (max-width: 768px) {
+  /* Tombol garis tiga dimunculkan */
+  .burger {
+    display: block;
   }
-  nav ul {
+  /* Penanda saat tombol dipilih lewat keyboard */
+  #menu-toggle:focus-visible + .burger {
+    outline: 2px solid var(--rgb-violet);
+  }
+  /* <ul class="menu">: disembunyikan, melayang di bawah navbar */
+  nav .menu {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 1rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-dark);
+    border-bottom: 2px solid var(--rgb-purple);
+  }
+  /* Menu muncul saat tombol ditekan */
+  #menu-toggle:checked ~ .menu {
+    display: flex;
   }
 }
