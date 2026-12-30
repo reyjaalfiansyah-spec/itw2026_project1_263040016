@@ -1,56 +1,75 @@
-# Portofolio | M Reyja Alfiansah
+# Website Portofolio – M Reyja Alfiansah
 
-Website portofolio pribadi untuk memperkenalkan diri, skill, dan proyek-proyek saya sebagai mahasiswa Teknik Informatika yang fokus ke Cyber Security dan Data Analyst.
+- **Nama:** M Reyja Alfiansah
+- **NIM:** [263040016]
+- **Kelas:** [a]
 
-## Fitur
+## Deskripsi
 
-- Navbar sticky dengan garis gradient RGB beranimasi
-- 5 section: Hero, About, Skills, Projects, Contact
-- Tema gelap dengan aksen biru-ungu dan font Orbitron + Plus Jakarta Sans
-- Efek hover pada tombol, kartu skill, kartu proyek, dan link kontak
-- Responsif untuk layar HP (breakpoint 700px)
-- Smooth scroll antar section
+Website ini merupakan website portofolio pribadi yang dibuat untuk memperkenalkan diri, menampilkan kemampuan, proyek yang pernah dikerjakan, serta menyediakan informasi kontak.
 
-## Struktur Proyek
+Website ini dibuat sebagai bagian dari proses pembelajaran dan pengembangan kemampuan dalam bidang web development.
 
-```
-.
-├── index.html      # Struktur halaman (HTML semantik)
-├── style.css       # Seluruh styling (CSS murni, tanpa framework)
-├── gallery/
-│   └── images/     # Foto profil dan gambar proyek
-└── README.md
-```
+## Desain
 
-## Teknologi
+- **Tema:** Dark mode dengan aksen ungu dan biru.
+- **Font heading:** Orbitron.
+- **Font utama:** Plus Jakarta Sans.
+
+Desain dibuat dengan tampilan modern, sederhana, dan responsif agar nyaman digunakan pada desktop maupun perangkat mobile.
+
+## Kredit Aset
+
+- Google Fonts – Orbitron dan Plus Jakarta Sans.
+- Gambar dan aset visual yang digunakan disimpan pada folder `gallery/images`.
+
+## AI Log
+
+1. Meminta bantuan AI untuk mendapatkan referensi warna background 
+2. Meminta bantuan AI untuk mencari penyebab error pada pesan atau email yang sempat mengalami kendala, serta membantu menemukan kesalahannya.
+3. Meminta bantuan AI untuk merapikan penulisan dokumentasi dan README agar sesuai dengan struktur yang ditentukan.
+
+## Bonus yang Diklaim
+
+- Sticky navigation bar.
+- Efek hover pada elemen website.
+- Responsive layout untuk perangkat mobile.
+- Smooth scrolling.
+## Teknologi yang Digunakan
 
 - HTML5
-- CSS3 (CSS variables, Grid, Flexbox, animasi keyframes)
-- Google Fonts (Orbitron, Plus Jakarta Sans)
+- CSS3
+- Google Fonts
 
-## Cara Menjalankan
+## Struktur Folder
 
-1. Clone repo ini:
-   ```bash
-   git clone https://github.com/reyjaalfiansyah-spec/NAMA-REPO.git
-   ```
-2. Buka folder proyek, lalu buka `index.html` di browser
-   (atau pakai ekstensi **Live Server** di VS Code).
+```text
+project/
+├── index.html
+├── style.css
+└── gallery/
+    └── images/
+```
 
-## Proyek yang Ditampilkan
+## Cara Menjalankan Website
 
-| Proyek | Teknologi |
-| --- | --- |
-| Membuat Portofolio | HTML, CSS |
-| Website Komersial untuk UMKM | HTML, CSS |
-| Gaming Content Creator di YouTube | Video Editing, Content Creator, Storytelling |
+1. Clone repository:
+
+```bash
+git clone https://github.com/reyjaalfiansyah-spec/
+itw2026_project1_263040016
+.git
+```
+
+2. Masuk ke folder project.
+3. Buka file `index.html` menggunakan browser.
 
 ## Kontak
 
-- GitHub: [reyjaalfiansyah-spec](https://github.com/reyjaalfiansyah-spec)
-- LinkedIn: [Reyja Alfiansyah](https://www.linkedin.com/in/reyja-alfiansyah-667752453/)
-- Email: reyjaalfiansyah@gmail.com
+- **Email:** reyjaalfiansyah@gmail.com
+- **GitHub:** https://github.com/reyjaalfiansyah-spec
+- **LinkedIn:** https://www.linkedin.com/in/reyja-alfiansyah-667752453/
 
-## Lisensi
+---
 
-&copy; 2026 M Reyja Alfiansah
+© 2026 M Reyja Alfiansah. All Rights Reserved.
